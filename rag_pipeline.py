@@ -11,9 +11,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from google import genai
 
 
-# =========================
-# LOAD ENV VARIABLES
-# =========================
+
 load_dotenv()
 
 
@@ -38,9 +36,7 @@ class YouTubeRAG:
         # Gemini client
         self.client = genai.Client(api_key=api_key)
 
-    # =========================================
-    # LOAD TRANSCRIPT (ANY LANGUAGE)
-    # =========================================
+
     def load_transcript(self, video_id):
 
         try:
@@ -79,7 +75,7 @@ class YouTubeRAG:
         except Exception as e:
             raise Exception(
                 f"""
-❌ Failed to fetch transcript.
+ Failed to fetch transcript.
 
 Possible reasons:
 - Video has no subtitles
@@ -92,9 +88,6 @@ Original error:
 """
             )
 
-    # =========================================
-    # BUILD VECTOR DATABASE
-    # =========================================
     def build_index(self, text):
 
         splitter = RecursiveCharacterTextSplitter(
@@ -109,9 +102,6 @@ Original error:
             self.embeddings
         )
 
-    # =========================================
-    # ASK QUESTIONS
-    # =========================================
     def ask(self, question):
 
         docs = self.vectorstore.similarity_search(
@@ -163,7 +153,7 @@ QUESTION:
             except Exception as e2:
 
                 return f"""
-❌ Gemini API Error
+Gemini API Error
 
 Main Error:
 {e}
@@ -174,9 +164,7 @@ Backup Error:
 Try again after some time.
 """
 
-    # =========================================
-    # VIDEO SUMMARY
-    # =========================================
+  
     def summarize(self, text):
 
         prompt = f"""
